@@ -57,20 +57,20 @@
       ],
       "predicted_rank": 8,
       "observed_rank": 8,
-      "active_sigma_min_over_sigma_max": 1.719844650066924e-09,
+      "active_sigma_min_over_sigma_max": 1.7198416024794861e-09,
       "singular_values": [
-        0.2694970490050282,
-        0.012453193703990222,
-        0.0010286299441521277,
-        8.249671736811454e-05,
-        5.866259554754522e-06,
-        3.548576245874059e-07,
-        1.6604612581211146e-08,
-        4.634930579401214e-10
+        0.2694970490050286,
+        0.012453193703990957,
+        0.0010286299441528797,
+        8.24967173694703e-05,
+        5.866259554813257e-06,
+        3.5485762401415424e-07,
+        1.660461225423158e-08,
+        4.6349223662430096e-10
       ],
-      "factorization_relative_residual": 5.508661968398903e-15,
-      "lyapunov_relative_residual": 9.701556389683267e-16,
-      "path_integral_relative_residual": 1.4194848920723532e-14
+      "factorization_relative_residual": 5.7221885631459476e-15,
+      "lyapunov_relative_residual": 8.59302938827784e-16,
+      "path_integral_relative_residual": 1.6903285701789923e-14
     },
     {
       "name": "rank-three, mixed profiles",
@@ -81,7 +81,7 @@
       "frequencies": [
         1.0,
         1.2915496650148839,
-        1.6681005372000586,
+        1.6681005372000588,
         2.154434690031884,
         2.7825594022071245,
         3.5938136638046276,
@@ -156,22 +156,22 @@
       ],
       "predicted_rank": 10,
       "observed_rank": 10,
-      "active_sigma_min_over_sigma_max": 3.968055612593345e-05,
+      "active_sigma_min_over_sigma_max": 3.9680556124766504e-05,
       "singular_values": [
-        0.29285993319084364,
-        0.17828831165300074,
-        0.08925148842693492,
-        0.013138026096219604,
-        0.006363764972194297,
-        0.0054329882409790056,
-        0.0003351572046860156,
-        0.0002795941106087991,
-        8.468608234175065e-05,
-        1.1620845016016392e-05
+        0.2928599331908436,
+        0.17828831165299988,
+        0.08925148842693348,
+        0.01313802609621933,
+        0.006363764972194727,
+        0.005432988240977741,
+        0.0003351572046865127,
+        0.0002795941106089672,
+        8.468608234135892e-05,
+        1.1620845015674638e-05
       ],
-      "factorization_relative_residual": 4.243151838119689e-15,
-      "lyapunov_relative_residual": 2.105877779330736e-15,
-      "path_integral_relative_residual": 1.5015902914514212e-14
+      "factorization_relative_residual": 4.494640465976563e-15,
+      "lyapunov_relative_residual": 1.253320988452877e-15,
+      "path_integral_relative_residual": 1.0624342741701062e-14
     },
     {
       "name": "degenerate, partial support",
@@ -235,21 +235,21 @@
       ],
       "predicted_rank": 5,
       "observed_rank": 5,
-      "active_sigma_min_over_sigma_max": 0.0004082138815134271,
+      "active_sigma_min_over_sigma_max": 0.0004082138815136268,
       "singular_values": [
-        0.4426634980503481,
-        0.14118708488707427,
-        0.011482020306368987,
-        0.0071906116579296105,
-        0.00018070138474344396,
-        1.6597421979118556e-15,
-        5.236886156101543e-16,
-        1.3173960451876141e-16,
-        1.1640602374235426e-17
+        0.44266349805034816,
+        0.1411870848870742,
+        0.011482020306367696,
+        0.007190611657928625,
+        0.00018070138474353238,
+        1.0883866828069554e-15,
+        7.273609757452011e-16,
+        5.07827268449556e-16,
+        2.1012730515811794e-16
       ],
-      "factorization_relative_residual": 2.1397161999741114e-15,
-      "lyapunov_relative_residual": 4.3728101127332183e-16,
-      "path_integral_relative_residual": 2.93499724123939e-15
+      "factorization_relative_residual": 1.920608416217115e-15,
+      "lyapunov_relative_residual": 1.4434980262118764e-15,
+      "path_integral_relative_residual": 3.2299170644218e-15
     }
   ],
   "random_verification_suite": {
@@ -259,8 +259,8 @@
     "check_relative_tolerance": 2e-10,
     "rank_failures": 0,
     "stability_failures": 0,
-    "max_factorization_relative_residual": 9.70222783315293e-15,
-    "max_lyapunov_relative_residual": 3.476144456886031e-15,
+    "max_factorization_relative_residual": 1.068091909878356e-14,
+    "max_lyapunov_relative_residual": 2.7133489472514414e-15,
     "passed": true
   },
   "all_checks_passed": true
