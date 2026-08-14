@@ -1,0 +1,68 @@
+name: Build paper and deploy project page
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Assemble manuscript source
+        run: cat source_parts/paper/part-*.tex > low_rank_quenches_maximal_rank_squeezing_publication_ready_v4.tex
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install numerical dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Reproduce numerical results and manuscript figure
+        run: python verify_paper.py
+
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            latexmk lmodern texlive-fonts-recommended texlive-latex-extra texlive-science
+
+      - name: Build publication-ready PDF
+        run: |
+          latexmk -pdf -interaction=nonstopmode -halt-on-error \
+            low_rank_quenches_maximal_rank_squeezing_publication_ready_v4.tex
+          cp low_rank_quenches_maximal_rank_squeezing_publication_ready_v4.pdf docs/paper.pdf
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload static site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

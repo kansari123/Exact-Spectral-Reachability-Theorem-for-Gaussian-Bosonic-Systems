@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="420" viewBox="0 0 1600 420" role="img" aria-labelledby="title desc">
+  <title id="title">One localized element activates many squeezing channels</title>
+  <desc id="desc">A rank-one source at left fans through spectral sectors into twelve active channels.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7f4ff"/>
+      <stop offset="0.55" stop-color="#fdfcf8"/>
+      <stop offset="1" stop-color="#edf7ff"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6c5ce7"/>
+      <stop offset="0.55" stop-color="#2f80ed"/>
+      <stop offset="1" stop-color="#00a896"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1600" height="420" rx="28" fill="url(#bg)"/>
+  <g opacity="0.28" stroke="#6c5ce7" fill="none">
+    <circle cx="1270" cy="210" r="162"/>
+    <circle cx="1270" cy="210" r="120"/>
+    <circle cx="1270" cy="210" r="78"/>
+  </g>
+  <g font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif" fill="#17152a">
+    <text x="86" y="106" font-size="22" letter-spacing="4" font-weight="700" fill="#6c5ce7">EXACT SPECTRAL REACHABILITY</text>
+    <text x="86" y="174" font-size="53" font-weight="760">One element.</text>
+    <text x="86" y="232" font-size="53" font-weight="760">N squeezing channels.</text>
+    <text x="88" y="289" font-size="25" fill="#52506a">rank(β<tspan baseline-shift="sub" font-size="17">ε</tspan>) = Σ<tspan baseline-shift="sub" font-size="17">a</tspan> rank(P<tspan baseline-shift="sub" font-size="17">a</tspan>U)</text>
+    <text x="88" y="333" font-size="19" fill="#6a687b">Low-rank quench · exact finite-coupling support · Gaussian bosonic systems</text>
+  </g>
+  <g fill="none" stroke="url(#beam)" stroke-width="3.5" opacity="0.68">
+    <path d="M940 210 C1030 210 1060 78 1198 74"/>
+    <path d="M940 210 C1030 210 1070 107 1234 105"/>
+    <path d="M940 210 C1040 210 1090 135 1270 136"/>
+    <path d="M940 210 C1040 210 1110 165 1306 167"/>
+    <path d="M940 210 C1040 210 1130 194 1342 198"/>
+    <path d="M940 210 C1040 210 1130 226 1342 222"/>
+    <path d="M940 210 C1040 210 1110 255 1306 253"/>
+    <path d="M940 210 C1040 210 1090 285 1270 284"/>
+    <path d="M940 210 C1030 210 1070 313 1234 315"/>
+    <path d="M940 210 C1030 210 1060 342 1198 346"/>
+  </g>
+  <g filter="url(#glow)">
+    <circle cx="930" cy="210" r="18" fill="#6c5ce7"/>
+    <circle cx="930" cy="210" r="6" fill="#fff"/>
+  </g>
+  <g fill="#17152a">
+    <circle cx="1198" cy="74" r="9"/><circle cx="1234" cy="105" r="9"/>
+    <circle cx="1270" cy="136" r="9"/><circle cx="1306" cy="167" r="9"/>
+    <circle cx="1342" cy="198" r="9"/><circle cx="1342" cy="222" r="9"/>
+    <circle cx="1306" cy="253" r="9"/><circle cx="1270" cy="284" r="9"/>
+    <circle cx="1234" cy="315" r="9"/><circle cx="1198" cy="346" r="9"/>
+  </g>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" fill="#6a687b" font-size="15">
+    <text x="888" y="248">rank 1</text>
+    <text x="1370" y="214">rank N</text>
+  </g>
+</svg>

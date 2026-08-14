@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A single localized rank-one quadratic element can activate every canonical squeezing channel in a finite Gaussian bosonic system under exact spectral-reachability conditions.">
+  <meta name="theme-color" content="#12101d">
+  <meta property="og:title" content="Low-Rank Quenches, Maximal-Rank Squeezing">
+  <meta property="og:description" content="One localized element. Up to N exact canonical squeezing channels.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kansari123.github.io/Exact-Spectral-Reachability-Theorem-for-Gaussian-Bosonic-Systems/">
+  <meta property="og:image" content="https://kansari123.github.io/Exact-Spectral-Reachability-Theorem-for-Gaussian-Bosonic-Systems/assets/social-card.svg">
+  <title>Low-Rank Quenches, Maximal-Rank Squeezing</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Low-Rank Quenches home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>LRQ / MRS</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="#theorem">Theorem</a>
+      <a href="#mechanism">Mechanism</a>
+      <a href="#results">Results</a>
+      <a href="#code">Code</a>
+    </nav>
+    <a class="header-link" href="https://github.com/kansari123/Exact-Spectral-Reachability-Theorem-for-Gaussian-Bosonic-Systems" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero section-shell">
+      <div class="hero-copy">
+        <p class="eyebrow reveal">Exact finite-coupling theorem · Gaussian bosonic systems</p>
+        <h1 class="reveal" data-delay="1">One localized element.<br><span>N squeezing channels.</span></h1>
+        <p class="hero-lede reveal" data-delay="2">We find and prove that a single localized rank-one quadratic element can activate every canonical squeezing channel in a finite multimode system—at every nonzero stable coupling—when the free spectrum is simple and the element overlaps every mode.</p>
+        <div class="hero-actions reveal" data-delay="3">
+          <a class="button primary" href="paper.pdf">Read the paper <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="#interactive">Explore the theorem</a>
+        </div>
+        <div class="hero-facts reveal" data-delay="4">
+          <span><b>rank 1</b> microscopic update</span>
+          <span><b>rank N</b> anomalous response</span>
+          <span><b>all stable ε ≠ 0</b></span>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" data-delay="2" aria-label="Animated rank-one source branching into many squeezing channels">
+        <canvas id="heroCanvas" width="760" height="620"></canvas>
+        <div class="visual-label source-label"><span></span> one element</div>
+        <div class="visual-label channel-label"><span></span> canonical channels</div>
+        <div class="rank-chip"><small>exact response rank</small><strong id="heroRank">12 / 12</strong></div>
+      </div>
+    </section>
+
+    <section class="statement-band">
+      <div class="section-shell statement-grid">
+        <p class="eyebrow">The central separation</p>
+        <p class="statement">Physical perturbation rank does <em>not</em> bound simultaneous squeezing rank. The spectrum expands one microscopic direction into its full reachable geometry.</p>
+      </div>
+    </section>
+
+    <section id="theorem" class="section-shell theorem-section">
+      <div class="section-heading reveal">
+        <p class="eyebrow">The exact theorem</p>
+        <h2>Count the reachable frequency sectors.<br>That is the squeezing rank.</h2>
+      </div>
+      <div class="equation-card reveal" data-delay="1">
+        <div class="equation-kicker">For Ω² → Ω² + εUUᵀ</div>
+        <div class="equation" aria-label="rank beta epsilon equals the sum over a of rank P a U">
+          <span>rank(β<sub>ε</sub>)</span>
+          <span class="equals">=</span>
+          <span>dim 𝒞(Ω,U)</span>
+          <span class="equals">=</span>
+          <span>Σ<sub>a</sub> rank(P<sub>a</sub>U)</span>
+        </div>
+        <div class="equation-notes">
+          <span><b>P<sub>a</sub></b> projects onto one distinct free-frequency eigenspace.</span>
+          <span><b>𝒞(Ω,U)</b> is the block-Krylov / frequency-reachable subspace.</span>
+        </div>
+      </div>
+
+      <div id="interactive" class="interactive-card reveal" data-delay="2">
+        <div class="interactive-copy">
+          <p class="eyebrow">Interactive rank-one rule</p>
+          <h3>Touch a sector. Create one channel.</h3>
+          <p>Click mode nodes to turn their actuator overlap on or off. With a simple spectrum, every touched mode is its own sector. With degeneracy, a rank-one element contributes only one channel per touched sector.</p>
+          <div class="control-group">
+            <label for="modeSlider">Retained modes <output id="modeOutput">10</output></label>
+            <input id="modeSlider" type="range" min="4" max="16" value="10" step="1">
+          </div>
+          <div class="segmented" role="group" aria-label="Spectrum type">
+            <button type="button" class="active" data-spectrum="simple">Simple spectrum</button>
+            <button type="button" data-spectrum="degenerate">Degenerate sectors</button>
+          </div>
+          <button class="text-button" id="resetOverlap" type="button">Restore all overlaps ↻</button>
+        </div>
+        <div class="interactive-stage">
+          <canvas id="reachabilityCanvas" width="820" height="520" aria-label="Interactive spectral reachability diagram"></canvas>
+          <div class="interactive-result">
+            <div><small>bare rank</small><strong>1</strong></div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div><small>touched sectors</small><strong id="sectorCount">10</strong></div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div><small>rank β<sub>ε</sub></small><strong id="rankCount">10</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mechanism" class="mechanism-section">
+      <div class="section-shell">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Why the rank survives finite coupling</p>
+          <h2>Factor. Flow. Prevent cancellation.</h2>
+        </div>
+        <div class="mechanism-grid">
+          <article class="mechanism-card reveal">
+            <span class="step">01</span>
+            <h3>Factor the quantum response</h3>
+            <p>The anomalous Bogoliubov block factors through the square-root correction:</p>
+            <code>β<sub>ε</sub> = ½ W<sub>ε</sub><sup>−1/2</sup>(W<sub>ε</sub> − Ω)Ω<sup>−1/2</sup></code>
+            <p>Invertible outer factors reduce the channel-count question to the support of <span class="nowrap">W<sub>ε</sub> − Ω</span>.</p>
+          </article>
+          <article class="mechanism-card reveal" data-delay="1">
+            <span class="step">02</span>
+            <h3>Follow the square root</h3>
+            <p>Along W<sub>t</sub> = (Ω² + tεUUᵀ)<sup>1/2</sup>, the derivative solves a Lyapunov equation and becomes a controllability Gramian.</p>
+            <code>Ẇ<sub>t</sub> = ε ∫ e<sup>−sWₜ</sup>UUᵀe<sup>−sWₜ</sup> ds</code>
+          </article>
+          <article class="mechanism-card reveal" data-delay="2">
+            <span class="step">03</span>
+            <h3>No reachable direction cancels</h3>
+            <p>Every path derivative has the same semidefinite sign. A direction that is reachable infinitesimally cannot disappear when the coupling is integrated to any stable finite value.</p>
+            <div class="status-pill">exact for every stable ε ≠ 0</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="impact-section section-shell">
+      <div class="impact-grid">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Potential impact</p>
+          <h2>Broad support without one hardware element per channel.</h2>
+        </div>
+        <div class="impact-copy reveal" data-delay="1">
+          <p>A localized defect, tunable boundary element, or collective quadratic coordinate can be rank one in the microscopic Hamiltonian while producing many nonzero canonical squeezers. That changes the first design question from “How many actuators?” to “Which frequency sectors does each actuator reach?”</p>
+          <p>The theorem supplies an exact support certificate before the full Gaussian transformation is computed. It can identify dark sectors, expose degeneracy bottlenecks, and guide actuator placement in finite-mode cavity and circuit models.</p>
+        </div>
+      </div>
+      <div class="impact-cards">
+        <article class="impact-card reveal"><span>01</span><h3>Reduce hardware complexity</h3><p>One element can simultaneously activate many channels, so physical control count and response dimension need not match.</p></article>
+        <article class="impact-card reveal" data-delay="1"><span>02</span><h3>Design from geometry</h3><p>Projected overlaps P<sub>a</sub>U reveal exactly which spectral sectors are active, dark, or bottlenecked by degeneracy.</p></article>
+        <article class="impact-card reveal" data-delay="2"><span>03</span><h3>Separate support from strength</h3><p>First secure the exact reachable subspace. Then optimize the weakest useful singular values, loss tolerance, and controls.</p></article>
+      </div>
+    </section>
+
+    <section id="results" class="results-section">
+      <div class="section-shell results-grid">
+        <div class="results-copy">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Numerical consistency</p>
+            <h2>Exact support can hide beneath severe singular-value decay.</h2>
+          </div>
+          <p class="reveal" data-delay="1">The eight-mode rank-one example has eight nonzero canonical channels even though the weakest is roughly one billion times smaller than the strongest. The theorem certifies existence; conditioning determines practical usefulness.</p>
+          <div class="result-stats reveal" data-delay="2">
+            <div><strong>8 / 8</strong><span>rank-one, simple spectrum</span></div>
+            <div><strong>10 / 10</strong><span>rank-three, mixed profiles</span></div>
+            <div><strong>5 / 5</strong><span>degenerate, partial support</span></div>
+            <div><strong>250</strong><span>random stable verification trials</span></div>
+          </div>
+        </div>
+        <figure class="figure-card reveal" data-delay="2">
+          <img src="assets/rank_one_singular_spectrum.svg" alt="Log-scale singular values for eight squeezing channels generated by one rank-one quench">
+          <figcaption>Eight nonzero singular values, spanning nearly nine orders of magnitude.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="code" class="code-section section-shell">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Reproduce and inspect</p>
+        <h2>The paper, source, exact records, and verification code are public.</h2>
+      </div>
+      <div class="code-grid">
+        <div class="terminal reveal">
+          <div class="terminal-bar"><span></span><span></span><span></span><small>minimal_rank_one.py</small></div>
+          <pre><code><span class="purple">omega</span> = np.diag(np.logspace(<span class="orange">0</span>, <span class="orange">1</span>, <span class="orange">8</span>))
+<span class="purple">u</span> = np.ones(<span class="orange">8</span>)          <span class="muted"># one localized element</span>
+
+<span class="purple">predicted</span> = spectral_reachability(omega, u).rank
+_, <span class="purple">beta</span>, _ = bogoliubov_blocks(omega, u, <span class="orange">1.0</span>)
+<span class="purple">observed</span> = numerical_rank(beta)
+
+<span class="green">print</span>(predicted, observed)   <span class="muted"># 8 8</span></code></pre>
+          <button class="copy-button" type="button" data-copy="git clone https://github.com/kansari123/Exact-Spectral-Reachability-Theorem-for-Gaussian-Bosonic-Systems.git&#10;cd Exact-Spectral-Reachability-Theorem-for-Gaussian-Bosonic-Systems&#10;python -m pip install -r requirements-dev.txt&#10;./VERIFY_RELEASE.sh">Copy reproduce command</button>
+        </div>
+        <div class="download-grid reveal" data-delay="1">
+          <a href="paper.pdf"><span>Paper</span><b>Publication-ready PDF</b><i>↗</i></a>
+          <a href="https://github.com/kansari123/Exact-Spectral-Reachability-Theorem-for-Gaussian-Bosonic-Systems/blob/main/verify_paper.py"><span>Reproduction</span><b>Canonical verification script</b><i>↗</i></a>
+          <a href="https://github.com/kansari123/Exact-Spectral-Reachability-Theorem-for-Gaussian-Bosonic-Systems/blob/main/src/spectral_reachability.py"><span>Core code</span><b>Reusable theorem routines</b><i>↗</i></a>
+          <a href="https://github.com/kansari123/Exact-Spectral-Reachability-Theorem-for-Gaussian-Bosonic-Systems/blob/main/results/verification_results.json"><span>Results</span><b>Machine-readable record</b><i>↗</i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="scope-section">
+      <div class="section-shell scope-grid">
+        <div class="section-heading reveal">
+          <p class="eyebrow">What the theorem does—and does not—say</p>
+          <h2>Exact support, under exact assumptions.</h2>
+        </div>
+        <div class="scope-list reveal" data-delay="1">
+          <div><span>✓</span><p><b>It certifies</b> the exact kernel, range, and rank of the response for finite-dimensional, stable, sign-definite, instantaneous Gaussian quenches.</p></div>
+          <div><span>✓</span><p><b>It predicts</b> dark sectors, degeneracy bottlenecks, and a closed actuator-position law for the finite-mode one-dimensional cavity.</p></div>
+          <div><span>—</span><p><b>It does not guarantee</b> strong, loss-tolerant, experimentally resolvable, or independently tunable channels.</p></div>
+          <div><span>—</span><p><b>It does not yet cover</b> arbitrary indefinite updates, general time-dependent pulses, non-Gaussian interactions, or the full infinite-dimensional continuum without additional operator conditions.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="citation-section section-shell">
+      <div class="citation-card reveal">
+        <div>
+          <p class="eyebrow">Citation</p>
+          <h2>Low-Rank Quenches, Maximal-Rank Squeezing</h2>
+          <p>Kamran Ansari · Stanford University · August 2026</p>
+        </div>
+        <button class="button secondary copy-button" type="button" data-copy="@misc{ansari2026lowrankquenches,&#10;  title  = {Low-Rank Quenches, Maximal-Rank Squeezing: An Exact Spectral-Reachability Theorem for Gaussian Bosonic Systems},&#10;  author = {Ansari, Kamran},&#10;  year   = {2026},&#10;  url    = {https://github.com/kansari123/Exact-Spectral-Reachability-Theorem-for-Gaussian-Bosonic-Systems}&#10;}">Copy BibTeX</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="section-shell footer-inner">
+      <p>© 2026 Kamran Ansari</p>
+      <div><a href="mailto:ansarik@stanford.edu">Email</a><a href="https://github.com/kansari123/Exact-Spectral-Reachability-Theorem-for-Gaussian-Bosonic-Systems">GitHub</a><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+--- a/low_rank_quenches_maximal_rank_squeezing_publication_ready_v4.tex
++++ b/low_rank_quenches_maximal_rank_squeezing_publication_ready_v4.tex
+@@ -564,7 +564,7 @@
+ The practical implication is a two-stage design rule: first use the unperturbed spectrum and actuator profile to identify dark sectors, resolve degeneracy bottlenecks, and determine whether one or a few elements already provide the desired support; then optimize singular values, pulse sequences, and independent control. The theorem does not imply that every active channel is strong, loss tolerant, or separately tunable. It establishes the potentially hardware-saving result that physical perturbation rank can be far smaller than simultaneous multimode response rank.
+ 
+ \section*{Data and code availability}
+-No external datasets are used. The supplementary package contains the LaTeX source, \texttt{verify\_paper.py}, the figure, and a JSON record; the script reproduces Table~\ref{tab:numerics}, Figure~\ref{fig:spectrum}, and the checks in Section~\ref{sec:numerics}.
++No external datasets are used. The complete manuscript source, verification code, figure-generation script, and machine-readable numerical results are publicly available at \url{https://github.com/kansari123/Exact-Spectral-Reachability-Theorem-for-Gaussian-Bosonic-Systems}. The repository reproduces Table~\ref{tab:numerics}, Figure~\ref{fig:spectrum}, and the checks in Section~\ref{sec:numerics}.
+ 
+ \appendix
+ 

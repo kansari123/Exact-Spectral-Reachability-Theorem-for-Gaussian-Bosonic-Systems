@@ -1,0 +1,10 @@
+Verification summary
+====================
+all_checks_passed: true
+random_trials: 250
+random_seed: 20260812
+rank_failures: 0
+stability_failures: 0
+max_factorization_relative_residual: 9.7022278331529306e-15
+max_lyapunov_relative_residual: 3.4761444568860308e-15
+suite_passed: true

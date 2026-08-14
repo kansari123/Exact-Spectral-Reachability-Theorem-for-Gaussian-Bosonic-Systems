@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#161326"/><stop offset=".55" stop-color="#0f1018"/><stop offset="1" stop-color="#0a2425"/></linearGradient>
+    <linearGradient id="beam" x1="0" x2="1"><stop stop-color="#a89cff"/><stop offset=".52" stop-color="#71b7ff"/><stop offset="1" stop-color="#72d7c6"/></linearGradient>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g opacity=".18" fill="none" stroke="#a89cff"><circle cx="988" cy="315" r="238"/><circle cx="988" cy="315" r="178"/><circle cx="988" cy="315" r="118"/></g>
+  <g font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif">
+    <text x="72" y="92" fill="#a89cff" font-size="17" letter-spacing="4" font-weight="700">EXACT SPECTRAL-REACHABILITY THEOREM</text>
+    <text x="72" y="190" fill="#f7f4ff" font-size="62" font-weight="760">One localized element.</text>
+    <text x="72" y="261" fill="#f7f4ff" font-size="62" font-weight="760">N squeezing channels.</text>
+    <text x="74" y="334" fill="#d8d3e6" font-size="27">rank(β<tspan baseline-shift="sub" font-size="18">ε</tspan>) = dim 𝒞(Ω,U) = Σ<tspan baseline-shift="sub" font-size="18">a</tspan> rank(P<tspan baseline-shift="sub" font-size="18">a</tspan>U)</text>
+    <text x="74" y="405" fill="#aaa5b9" font-size="22">Low-Rank Quenches, Maximal-Rank Squeezing</text>
+    <text x="74" y="442" fill="#777284" font-size="17">Kamran Ansari · Stanford University · 2026</text>
+  </g>
+  <g fill="none" stroke="url(#beam)" stroke-width="3" opacity=".75">
+    <path d="M760 485 C820 430 840 130 982 102"/><path d="M760 485 C830 448 875 185 1030 168"/>
+    <path d="M760 485 C840 465 900 248 1060 242"/><path d="M760 485 C850 480 910 315 1074 315"/>
+    <path d="M760 485 C850 500 900 382 1060 388"/><path d="M760 485 C840 515 875 445 1030 462"/>
+    <path d="M760 485 C820 535 840 505 982 528"/>
+  </g>
+  <g filter="url(#glow)"><circle cx="760" cy="485" r="14" fill="#a89cff"/></g>
+  <g fill="#f7f4ff"><circle cx="982" cy="102" r="7"/><circle cx="1030" cy="168" r="7"/><circle cx="1060" cy="242" r="7"/><circle cx="1074" cy="315" r="7"/><circle cx="1060" cy="388" r="7"/><circle cx="1030" cy="462" r="7"/><circle cx="982" cy="528" r="7"/></g>
+</svg>
