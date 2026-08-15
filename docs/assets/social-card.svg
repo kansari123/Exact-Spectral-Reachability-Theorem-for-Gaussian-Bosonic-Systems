@@ -10,9 +10,10 @@
     <text x="72" y="92" fill="#a89cff" font-size="17" letter-spacing="4" font-weight="700">EXACT SPECTRAL-REACHABILITY THEOREM</text>
     <text x="72" y="190" fill="#f7f4ff" font-size="62" font-weight="760">One localized element.</text>
     <text x="72" y="261" fill="#f7f4ff" font-size="62" font-weight="760">N squeezing channels.</text>
-    <text x="74" y="334" fill="#d8d3e6" font-size="27">rank(β<tspan baseline-shift="sub" font-size="18">ε</tspan>) = dim 𝒞(Ω,U) = Σ<tspan baseline-shift="sub" font-size="18">a</tspan> rank(P<tspan baseline-shift="sub" font-size="18">a</tspan>U)</text>
-    <text x="74" y="405" fill="#aaa5b9" font-size="22">Low-Rank Quenches, Maximal-Rank Squeezing</text>
-    <text x="74" y="442" fill="#777284" font-size="17">Kamran Ansari · Stanford University · 2026</text>
+    <text x="74" y="334" fill="#d8d3e6" font-size="27">rank(β<tspan baseline-shift="sub" font-size="18">ε</tspan>) = dim C(Ω,U) = Σ<tspan baseline-shift="sub" font-size="18">a</tspan> rank(P<tspan baseline-shift="sub" font-size="18">a</tspan>U)</text>
+    <text x="74" y="398" fill="#aaa5b9" font-size="22">Maximal-Rank Squeezing from</text>
+    <text x="74" y="430" fill="#aaa5b9" font-size="22">Rank-One Quenches</text>
+    <text x="74" y="474" fill="#777284" font-size="17">Kamran Ansari · Stanford University · 2026</text>
   </g>
   <g fill="none" stroke="url(#beam)" stroke-width="3" opacity=".75">
     <path d="M760 485 C820 430 840 130 982 102"/><path d="M760 485 C830 448 875 185 1030 168"/>

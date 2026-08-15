@@ -63,3 +63,27 @@ def test_stability_is_enforced() -> None:
         assert "positive definite" in str(exc)
     else:
         raise AssertionError("unstable quench should be rejected")
+
+
+def test_rotated_negative_quench_is_full_rank_and_has_correct_sign() -> None:
+    rng = np.random.default_rng(20260814)
+    q, _ = np.linalg.qr(rng.normal(size=(5, 5)))
+    omega = q @ np.diag([0.9, 1.2, 1.8, 2.7, 4.1]) @ q.T
+    eigenvectors = np.linalg.eigh(omega)[1]
+    coupling = eigenvectors @ np.array([1.0, -0.8, 0.6, 1.1, -0.5])
+
+    epsilon = -0.08
+    predicted, observed = predicted_and_observed_rank(omega, coupling, epsilon)
+    assert predicted == observed == 5
+
+    w_epsilon, _, _ = bogoliubov_blocks(omega, coupling, epsilon)
+    signed_correction = -(w_epsilon - omega)
+    assert float(np.linalg.eigvalsh(signed_correction).min()) > -1.0e-12
+
+
+def test_zero_coupling_has_zero_reachable_and_response_rank() -> None:
+    omega = np.diag([1.0, 1.5, 2.5])
+    coupling = np.zeros(3)
+    predicted, observed = predicted_and_observed_rank(omega, coupling, 0.7)
+    assert predicted == observed == 0
+

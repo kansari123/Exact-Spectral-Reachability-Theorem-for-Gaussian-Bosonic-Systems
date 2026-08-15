@@ -32,8 +32,17 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements-dev.txt
 
+      - name: Render social card
+        run: python scripts/render_social_card.py
+
       - name: Reproduce numerical results
         run: python verify_paper.py
+
+      - name: Refresh generated release metadata
+        run: python scripts/update_release_metadata.py
+
+      - name: Check packaged release integrity
+        run: python scripts/check_release.py
 
       - name: Run mathematical regression tests
         run: python -m pytest
@@ -41,16 +50,10 @@ jobs:
       - name: Run the minimal example
         run: python examples/minimal_rank_one.py
 
-      - name: Check the v4 manuscript audit
-        run: |
-          python - <<'PY'
-          from pathlib import Path
+      - name: Recheck logical consistency after regeneration
+        run: python scripts/check_release.py --skip-checksums
 
-          diff = Path("V4_TO_GITHUB_LINK.diff").read_text(encoding="utf-8")
-          removed = [line for line in diff.splitlines() if line.startswith("-") and not line.startswith("---")]
-          added = [line for line in diff.splitlines() if line.startswith("+") and not line.startswith("+++")]
-          assert len(removed) == 1 and len(added) == 1
-          assert "supplementary package" in removed[0]
-          assert "github.com/kansari123/Exact-Spectral-Reachability-Theorem-for-Gaussian-Bosonic-Systems" in added[0]
-          print("v4 manuscript audit: passed")
-          PY
+      - name: Validate citation metadata
+        uses: citation-file-format/cffconvert-github-action@2.0.0
+        with:
+          args: "--validate"

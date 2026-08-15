@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.urls]
-Paper = "https://kansari123.github.io/Exact-Spectral-Reachability-Theorem-for-Gaussian-Bosonic-Systems/paper.pdf"
+Paper = "https://github.com/kansari123/Exact-Spectral-Reachability-Theorem-for-Gaussian-Bosonic-Systems/blob/main/low_rank_quenches_maximal_rank_squeezing_publication_ready_v4.pdf"
 Repository = "https://github.com/kansari123/Exact-Spectral-Reachability-Theorem-for-Gaussian-Bosonic-Systems"
 Project-Page = "https://kansari123.github.io/Exact-Spectral-Reachability-Theorem-for-Gaussian-Bosonic-Systems/"
 

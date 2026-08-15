@@ -1,14 +1,15 @@
 cff-version: 1.2.0
-message: "If you use this theorem or the accompanying code, please cite the paper."
-title: "Low-Rank Quenches, Maximal-Rank Squeezing: An Exact Spectral-Reachability Theorem for Gaussian Bosonic Systems"
-type: article
+message: "If you use the theorem or accompanying code, please cite the preferred paper citation below."
+title: "Spectral Reachability for Gaussian Bosonic Quenches"
+type: software
 authors:
   - family-names: Ansari
     given-names: Kamran
     affiliation: Stanford University
     email: ansarik@stanford.edu
-year: 2026
-version: "v4-github"
+abstract: "Reproducibility code and publication materials for an exact finite-coupling spectral-reachability theorem for Gaussian bosonic quenches."
+version: "v4.1"
+date-released: "2026-08-15"
 repository-code: "https://github.com/kansari123/Exact-Spectral-Reachability-Theorem-for-Gaussian-Bosonic-Systems"
 url: "https://kansari123.github.io/Exact-Spectral-Reachability-Theorem-for-Gaussian-Bosonic-Systems/"
 license: MIT
@@ -19,3 +20,13 @@ keywords:
   - spectral reachability
   - matrix square root
   - controllability Gramian
+preferred-citation:
+  type: generic
+  authors:
+    - family-names: Ansari
+      given-names: Kamran
+      affiliation: Stanford University
+  title: "Maximal-Rank Squeezing from Rank-One Quenches: An Exact Spectral-Reachability Theorem for Gaussian Bosonic Systems"
+  year: 2026
+  status: preprint
+  url: "https://kansari123.github.io/Exact-Spectral-Reachability-Theorem-for-Gaussian-Bosonic-Systems/paper.pdf"

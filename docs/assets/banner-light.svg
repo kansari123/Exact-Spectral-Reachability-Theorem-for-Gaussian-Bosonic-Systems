@@ -28,7 +28,7 @@
     <text x="86" y="174" font-size="53" font-weight="760">One element.</text>
     <text x="86" y="232" font-size="53" font-weight="760">N squeezing channels.</text>
     <text x="88" y="289" font-size="25" fill="#52506a">rank(β<tspan baseline-shift="sub" font-size="17">ε</tspan>) = Σ<tspan baseline-shift="sub" font-size="17">a</tspan> rank(P<tspan baseline-shift="sub" font-size="17">a</tspan>U)</text>
-    <text x="88" y="333" font-size="19" fill="#6a687b">Low-rank quench · exact finite-coupling support · Gaussian bosonic systems</text>
+    <text x="88" y="333" font-size="19" fill="#6a687b">Rank-one quench · exact finite-coupling support · Gaussian bosonic systems</text>
   </g>
   <g fill="none" stroke="url(#beam)" stroke-width="3.5" opacity="0.68">
     <path d="M940 210 C1030 210 1060 78 1198 74"/>

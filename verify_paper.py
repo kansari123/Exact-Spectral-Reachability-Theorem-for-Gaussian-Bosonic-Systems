@@ -4,6 +4,7 @@
 This script is intentionally self-contained apart from NumPy and Matplotlib.
 It creates:
   * results/verification_results.json
+  * results/verification_summary.txt
   * figures/rank_one_singular_spectrum.pdf
   * figures/rank_one_singular_spectrum.png
 
@@ -13,10 +14,13 @@ Run from the manuscript directory with
 from __future__ import annotations
 
 import json
+import platform
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+import matplotlib
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -276,18 +280,54 @@ def main() -> None:
     suite = random_verification_suite(trials=250)
     make_figure(examples[0])
 
+    all_examples_passed = all(
+        item["predicted_rank"] == item["observed_rank"] for item in examples
+    )
     payload = {
         "script": Path(__file__).name,
         "seed": SEED,
         "paper_rank_relative_threshold": RANK_RTOL,
+        "environment": {
+            "python": platform.python_version(),
+            "numpy": np.__version__,
+            "matplotlib": matplotlib.__version__,
+            "platform": platform.platform(),
+            "executable": sys.executable,
+        },
         "examples": examples,
         "random_verification_suite": suite,
-        "all_checks_passed": suite["passed"] and all(
-            item["predicted_rank"] == item["observed_rank"] for item in examples
-        ),
+        "all_checks_passed": suite["passed"] and all_examples_passed,
     }
     output = RESULTS / "verification_results.json"
     output.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+    max_named_factor = max(item["factorization_relative_residual"] for item in examples)
+    max_named_lyapunov = max(item["lyapunov_relative_residual"] for item in examples)
+    max_named_path = max(item["path_integral_relative_residual"] for item in examples)
+    summary = "\n".join(
+        [
+            "Verification summary",
+            "====================",
+            f"all_checks_passed: {str(payload['all_checks_passed']).lower()}",
+            f"named_examples_passed: {str(all_examples_passed).lower()}",
+            f"random_trials: {suite['trials']}",
+            f"random_seed: {suite['seed']}",
+            f"rank_failures: {suite['rank_failures']}",
+            f"stability_failures: {suite['stability_failures']}",
+            f"max_named_factorization_relative_residual: {max_named_factor:.16e}",
+            f"max_named_lyapunov_relative_residual: {max_named_lyapunov:.16e}",
+            f"max_named_path_integral_relative_residual: {max_named_path:.16e}",
+            f"max_random_factorization_relative_residual: {suite['max_factorization_relative_residual']:.16e}",
+            f"max_random_lyapunov_relative_residual: {suite['max_lyapunov_relative_residual']:.16e}",
+            f"suite_passed: {str(suite['passed']).lower()}",
+            f"python_version: {payload['environment']['python']}",
+            f"numpy_version: {payload['environment']['numpy']}",
+            f"matplotlib_version: {payload['environment']['matplotlib']}",
+            f"platform: {payload['environment']['platform']}",
+            "",
+        ]
+    )
+    (RESULTS / "verification_summary.txt").write_text(summary, encoding="utf-8")
 
     print(json.dumps(payload, indent=2))
     if not payload["all_checks_passed"]:

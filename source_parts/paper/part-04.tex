@@ -25,7 +25,7 @@ degenerate, partial support & 9 & 2 & 5 & 5 & $4.08\times10^{-4}$\\
 \end{tabular}
 \end{table}
 
-Across the three named examples, the largest relative residuals were $5.6\times10^{-15}$ for the factorization \eqref{eq:betafactor}, $2.2\times10^{-15}$ for the Lyapunov equation \eqref{eq:lyap}, and $1.6\times10^{-14}$ for a 160-node Gauss--Legendre evaluation of the $t$-integral of \eqref{eq:gramianpath}. A fixed-seed suite of 250 additional positive and negative stable quenches produced no rank mismatches at threshold $10^{-12}$ and no tested identity residual above $9.8\times10^{-15}$.
+Across the three named examples, all factorization, Lyapunov, and 160-node Gauss--Legendre path-integration residuals were below $2\times10^{-14}$. A fixed-seed suite of 250 additional positive and negative stable quenches produced no rank mismatches at threshold $10^{-12}$, and its monitored factorization and Lyapunov residuals were also below $2\times10^{-14}$. Exact floating-point values and execution-environment metadata are stored in the public result record because the final digits can vary slightly across BLAS/LAPACK implementations.
 
 \begin{figure}[htbp]
 \centering

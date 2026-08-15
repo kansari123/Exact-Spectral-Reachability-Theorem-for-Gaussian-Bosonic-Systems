@@ -2,10 +2,17 @@
 
 ## Project
 
-**Low-Rank Quenches, Maximal-Rank Squeezing: An Exact Spectral-Reachability Theorem for Gaussian Bosonic Systems**  
+**Maximal-Rank Squeezing from Rank-One Quenches: An Exact Spectral-Reachability Theorem for Gaussian Bosonic Systems**  
 Author: Kamran Ansari  
-Manuscript version: publication-ready v4  
+Manuscript version: publication-ready v4.1  
 Date: August 2026
+
+
+## Published locations
+
+- Repository: `https://github.com/kansari123/Exact-Spectral-Reachability-Theorem-for-Gaussian-Bosonic-Systems`
+- Interactive project page: `https://kansari123.github.io/Exact-Spectral-Reachability-Theorem-for-Gaussian-Bosonic-Systems/`
+- Project-page PDF: `https://kansari123.github.io/Exact-Spectral-Reachability-Theorem-for-Gaussian-Bosonic-Systems/paper.pdf`
 
 ## What the paper finds
 
@@ -25,13 +32,13 @@ The sharp rank-one consequence is that one localized quadratic element can activ
 - The main theorem, proof, rank-one corollary, degeneracy rule, cavity-position law, and square-root-update corollary are included in the PDF and LaTeX source.
 - The manuscript is condensed to 12 pages.
 - The numerical reproduction script checks the displayed examples, positive and negative stable quenches, degenerate spectra, factorization identities, Lyapunov residuals, path integration, and a deterministic 250-trial suite.
-- The latest verification run completed with `all_checks_passed: true`, zero rank failures, and zero stability failures.
+- The latest verification run completed with `all_checks_passed: true`, zero rank failures, and zero stability failures. Residuals are reported with execution-environment metadata because their final digits vary slightly across numerical libraries.
 - No external dataset is required.
 
 ## File map
 
-- Project-page `paper.pdf`  
-  Final compiled manuscript generated from the committed v4 source by GitHub Actions.
+- `low_rank_quenches_maximal_rank_squeezing_publication_ready_v4.pdf`  
+  Final compiled manuscript.
 - `low_rank_quenches_maximal_rank_squeezing_publication_ready_v4.tex`  
   Complete LaTeX source.
 - `verify_paper.py`  
@@ -40,14 +47,18 @@ The sharp rank-one consequence is that one localized quadratic element can activ
   One-command numerical verification and manuscript build on Linux/macOS.
 - `requirements.txt`  
   Pinned Python dependencies.
-- `verify_paper.py`  
-  Regenerates the vector and PNG manuscript figure before compilation.
+- `figures/`  
+  Vector and PNG versions of the manuscript figure.
 - `results/verification_results.json`  
-  Exact examples, singular values, residuals, tolerances, and random-suite summary.
+  Exact examples, singular values, residuals, tolerances, execution environment, and random-suite summary.
+- `results/verification_summary.txt`  
+  Human-readable summary generated from the same payload.
 - `README.md`  
   Quick-start instructions.
 - `CHANGELOG_V4.md`  
-  Editorial and framing changes in v4.
+  Editorial, framing, and final release-check changes through v4.1.
+- `V4_FINAL_AUDIT.diff`  
+  Exact final diff from the restored v4 baseline.
 - `MANIFEST.txt`  
   List of files in this handoff.
 - `CHECKSUMS.sha256`  
@@ -67,7 +78,7 @@ python -m pip install -r requirements.txt
 python verify_paper.py
 ```
 
-The script rewrites the figure files and `results/verification_results.json`. It exits nonzero if a required check fails.
+The script rewrites the figure files, `results/verification_results.json`, and `results/verification_summary.txt`. It exits nonzero if a required check fails.
 
 ## Compile the paper
 

@@ -3,12 +3,12 @@
   <img alt="A single localized quadratic element branching into many canonical squeezing channels" src="docs/assets/banner-light.svg" width="100%">
 </picture>
 
-<h1 align="center">Low-Rank Quenches, Maximal-Rank Squeezing</h1>
+<h1 align="center">Maximal-Rank Squeezing from Rank-One Quenches</h1>
 <p align="center"><b>An exact spectral-reachability theorem for Gaussian bosonic systems</b></p>
 
 <p align="center">
   <a href="https://kansari123.github.io/Exact-Spectral-Reachability-Theorem-for-Gaussian-Bosonic-Systems/"><img alt="Project page" src="https://img.shields.io/badge/project_page-live-6c5ce7"></a>
-  <a href="https://kansari123.github.io/Exact-Spectral-Reachability-Theorem-for-Gaussian-Bosonic-Systems/paper.pdf"><img alt="Paper PDF" src="https://img.shields.io/badge/paper-PDF-b31b1b"></a>
+  <a href="low_rank_quenches_maximal_rank_squeezing_publication_ready_v4.pdf"><img alt="Paper PDF" src="https://img.shields.io/badge/paper-PDF-b31b1b"></a>
   <img alt="Numerical verification" src="https://img.shields.io/badge/verification-250_trials_passed-15803d">
   <img alt="Python" src="https://img.shields.io/badge/python-3.11%2B-3776ab">
   <a href="LICENSE"><img alt="MIT code license" src="https://img.shields.io/badge/code_license-MIT-111111"></a>
@@ -66,10 +66,10 @@ The repository contains the complete deterministic reproduction used by the pape
 | Rank-three, mixed profiles | 10 | 3 | 10 | 10 | `3.97e-5` |
 | Degenerate, partial support | 9 | 2 | 5 | 5 | `4.08e-4` |
 
-The additional suite runs 250 positive and negative stable quenches with seed `20260812`. It reports zero rank failures and factorization/Lyapunov residuals below `1e-14` in the archived result record.
+The additional suite runs 250 positive and negative stable quenches with seed `20260812`. It reports zero rank failures, and all monitored factorization and Lyapunov residuals remain below `2e-14` in the archived runs. Exact values and execution-environment metadata are recorded in `results/verification_results.json`.
 
 <p align="center">
-  <img src="docs/assets/rank_one_singular_spectrum.svg" alt="Eight nonzero singular values of the anomalous Bogoliubov block for a rank-one quench" width="680">
+  <img src="figures/rank_one_singular_spectrum.png" alt="Eight nonzero singular values of the anomalous Bogoliubov block for a rank-one quench" width="680">
 </p>
 
 ## Minimal example
@@ -109,7 +109,7 @@ python -m pip install -r requirements-dev.txt
 ./VERIFY_RELEASE.sh
 ```
 
-`VERIFY_RELEASE.sh` runs the deterministic paper reproduction, unit tests, the minimal example, and the audit check showing that the manuscript is v4 with only the requested Data and Code Availability paragraph changed.
+`VERIFY_RELEASE.sh` checks release integrity, reruns the deterministic paper reproduction, executes the regression tests and minimal example, and recompiles the manuscript when LaTeX is available. `V4_TO_GITHUB_LINK.diff` preserves the original rollback audit; `V4_FINAL_AUDIT.diff` records every deliberate manuscript edit relative to the restored v4 baseline, including the revised title and introduction, the clarified update-rank sentence, the public repository link, and the platform-robust residual wording.
 
 To compile the paper:
 
@@ -120,16 +120,17 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error \
 
 ## Repository map
 
-- Project-page `paper.pdf` — publication-ready PDF built from the committed v4 source by GitHub Actions
+- `low_rank_quenches_maximal_rank_squeezing_publication_ready_v4.pdf` — publication-ready paper
 - `low_rank_quenches_maximal_rank_squeezing_publication_ready_v4.tex` — LaTeX source
 - `verify_paper.py` — canonical figure and numerical-result reproduction
 - `src/spectral_reachability.py` — small reusable implementation of the theorem-side calculations
 - `examples/minimal_rank_one.py` — one-element/eight-channel demonstration
 - `tests/` — core mathematical regression tests
 - `results/` — exact machine-readable verification records
-- Generated manuscript figure files are recreated by `verify_paper.py` during verification and the Pages build
+- `figures/` — vector and PNG manuscript figure
 - `docs/` — interactive project page
-- `V4_TO_GITHUB_LINK.diff` — proof that the paper change is limited to Data and Code Availability
+- `V4_TO_GITHUB_LINK.diff` — historical rollback audit showing the original Data and Code Availability-only edit
+- `V4_FINAL_AUDIT.diff` — exact final manuscript diff relative to the restored v4 baseline
 
 ## Scope and novelty boundary
 
@@ -141,7 +142,7 @@ The theorem is finite-dimensional, Gaussian, instantaneous, stable, and sign-def
 
 ```bibtex
 @misc{ansari2026lowrankquenches,
-  title  = {Low-Rank Quenches, Maximal-Rank Squeezing: An Exact Spectral-Reachability Theorem for Gaussian Bosonic Systems},
+  title  = {Maximal-Rank Squeezing from Rank-One Quenches: An Exact Spectral-Reachability Theorem for Gaussian Bosonic Systems},
   author = {Ansari, Kamran},
   year   = {2026},
   url    = {https://github.com/kansari123/Exact-Spectral-Reachability-Theorem-for-Gaussian-Bosonic-Systems}
