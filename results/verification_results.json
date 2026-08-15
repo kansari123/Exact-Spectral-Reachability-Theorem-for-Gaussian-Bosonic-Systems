@@ -2,6 +2,13 @@
   "script": "verify_paper.py",
   "seed": 20260812,
   "paper_rank_relative_threshold": 1e-12,
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "2.3.5",
+    "matplotlib": "3.10.8",
+    "platform": "Linux-6.17.0-1022-azure-x86_64-with-glibc2.39",
+    "executable": "/opt/hostedtoolcache/Python/3.12.13/x64/bin/python"
+  },
   "examples": [
     {
       "name": "rank-one, simple spectrum",

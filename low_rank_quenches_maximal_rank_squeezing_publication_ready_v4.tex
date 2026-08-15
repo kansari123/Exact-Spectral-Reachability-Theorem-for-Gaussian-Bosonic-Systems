@@ -14,7 +14,7 @@
 \usepackage{xcolor}
 
 \hypersetup{
-  pdftitle={Low-Rank Quenches, Maximal-Rank Squeezing: An Exact Spectral-Reachability Theorem for Gaussian Bosonic Systems},
+  pdftitle={Maximal-Rank Squeezing from Rank-One Quenches: An Exact Spectral-Reachability Theorem for Gaussian Bosonic Systems},
   pdfauthor={Kamran Ansari},
   pdfsubject={Exact finite-coupling theorem showing that one localized rank-one quadratic element can generate maximal-rank multimode squeezing},
   pdfkeywords={Bogoliubov transformation, multimode squeezing, quadratic Hamiltonian, low-rank perturbation, controllability Gramian, Krylov subspace, matrix square root}
@@ -50,7 +50,7 @@
 \newcommand{\norm}[1]{\left\lVert #1\right\rVert}
 \newcommand{\inner}[2]{\left\langle #1,#2\right\rangle}
 
-\title{\textbf{Low-Rank Quenches, Maximal-Rank Squeezing:}\\
+\title{\textbf{Maximal-Rank Squeezing from Rank-One Quenches:}\\
 An Exact Spectral-Reachability Theorem for Gaussian Bosonic Systems}
 \author{Kamran Ansari\\
 \small Stanford University\\
@@ -76,13 +76,13 @@ where $P_a$ projects onto each distinct free-frequency eigenspace. Thus the micr
 
 \section{Introduction}
 
-We find that a single localized rank-one quadratic element can activate all $N$ canonical squeezing channels in a finite $N$-mode system. We prove that this maximal response rank occurs at every nonzero stable coupling whenever the free spectrum is simple and the element overlaps every mode. The microscopic perturbation has rank one, while the exact anomalous Bogoliubov response has rank $N$. More generally, spectral reachability, not actuator rank, determines the channel count. This exact finite-coupling separation is the central finding.
+Gaussian bosonic systems provide a common framework for continuous-variable quantum information, multimode quantum optics, cavity and circuit platforms, and dynamical Casimir protocols \citep{Braunstein2005,Weedbrook2012,Fabre2020,Johansson2010}. Because their Hamiltonians are quadratic in canonical variables, changes of oscillator structure can be represented by Bogoliubov transformations and analyzed through linear algebra. The Bloch--Messiah decomposition separates passive mode mixing from single-mode squeezing, and the nonzero singular values of the anomalous Bogoliubov block identify the active canonical squeezing channels \citep{Cariolaro2016}. Thus $\rank\beta_\eps$ is a basis-independent count of how many squeezing directions are present, before questions of strength, loss tolerance, or independent control are considered.
 
-Gaussian bosonic systems underpin continuous-variable quantum information, multimode quantum optics, cavity and circuit platforms, and dynamical Casimir protocols \citep{Braunstein2005,Weedbrook2012,Fabre2020,Johansson2010}. Under the Bloch--Messiah decomposition, the nonzero singular values of the anomalous Bogoliubov block are the active canonical squeezing channels \citep{Cariolaro2016}. A basic hardware question is whether broad simultaneous support requires many independent quadratic elements or whether one localized control can reach many channels at once.
+Many physical controls are much simpler than the multimode systems on which they act. A localized defect, a modulated boundary element, or a collective quadratic coordinate may introduce only one or a few spatial coupling profiles while overlapping many normal modes. After a finite mode truncation, a single term such as $\eps\phi(x_0)^2/2$ becomes a rank-one stiffness update $\eps uu^T$. This creates a distinction between the number of physical actuator profiles and the number of canonical response channels: the former is fixed by the update geometry, whereas the latter is determined only after the free spectrum and the resulting Bogoliubov transformation are taken into account.
 
-A localized defect $\eps\phi(x_0)^2/2$ is a rank-one stiffness update. The broad fact that one element can couple many resonances is familiar; the unresolved question is its exact finite-coupling support. The bare update rank does not answer this because the response depends on $(\Omega^2+\eps UU^T)^{1/2}$, through which distinct frequencies process the same actuator direction differently. Low-rank matrix-function updates can therefore be full rank even when their singular values decay rapidly \citep{Beckermann2018,Fasi2023,Shmueli2024}.
+The distinction arises because the final oscillator structure is governed by the principal matrix square root $W_\eps=(\Omega^2+\eps UU^T)^{1/2}$, not directly by the rank of $UU^T$. Distinct free frequencies process the same coupling direction differently, so a low-rank input can generate a dense, algebraically high-rank matrix-function correction. Low-rank matrix-function updates, square-root derivatives, and Krylov approximations are well studied in numerical linear algebra \citep{Beckermann2018,Fasi2023,Shmueli2024}. The Fr\'echet derivative of the principal square root is characterized by a Sylvester or Lyapunov equation and an integral Gramian representation \citep{DelMoral2018,Higham2008,Simoncini2016}. In mathematical physics, general Bogoliubov diagonalization and quadratic Hamiltonians with rank-one field perturbations are also established \citep{Nam2016,Derezinski2017,Gamet2026}. These results supply the main ingredients, but they do not by themselves give an exact finite-coupling count of which canonical squeezing channels are nonzero.
 
-We answer the support question exactly. If $\Omega=\sum_{a=1}^{m}\nu_aP_a$ is the decomposition into distinct free-frequency sectors, then
+The question addressed here is therefore an exact support question: for a stable sign-definite finite-rank quench, what are the kernel, range, and rank of $\beta_\eps$, and can a direction that appears at weak coupling disappear through finite-coupling cancellation? If $\Omega=\sum_{a=1}^{m}\nu_aP_a$ is the decomposition into distinct free-frequency sectors, we prove
 \begin{equation}
 \boxed{
 \rank\beta_\eps=\sum_{a=1}^{m}\rank(P_aU).
@@ -113,7 +113,7 @@ where $\eps\in\R\setminus\{0\}$ and
 K_\eps:=\Omega^2+\eps UU^T>0.
 \label{eq:stability}
 \end{equation}
-No full-column-rank assumption is imposed on $U$. Writing $d:=\rank U$, the bare stiffness update has rank $\rank(UU^T)=d\le r$. Positive and negative quenches are both permitted whenever the final stiffness remains positive definite. Define the final frequency matrix
+No full-column-rank assumption is imposed on $U$. The stiffness update $UU^T$ has rank $d:=\dim\ran U\le r$. Positive and negative quenches are both permitted whenever the final stiffness remains positive definite. Define the final frequency matrix
 \begin{equation}
 W_\eps:=K_\eps^{1/2}>0.
 \end{equation}
@@ -520,7 +520,7 @@ degenerate, partial support & 9 & 2 & 5 & 5 & $4.08\times10^{-4}$\\
 \end{tabular}
 \end{table}
 
-Across the three named examples, the largest relative residuals were $5.6\times10^{-15}$ for the factorization \eqref{eq:betafactor}, $2.2\times10^{-15}$ for the Lyapunov equation \eqref{eq:lyap}, and $1.6\times10^{-14}$ for a 160-node Gauss--Legendre evaluation of the $t$-integral of \eqref{eq:gramianpath}. A fixed-seed suite of 250 additional positive and negative stable quenches produced no rank mismatches at threshold $10^{-12}$ and no tested identity residual above $9.8\times10^{-15}$.
+Across the three named examples, all factorization, Lyapunov, and 160-node Gauss--Legendre path-integration residuals were below $2\times10^{-14}$. A fixed-seed suite of 250 additional positive and negative stable quenches produced no rank mismatches at threshold $10^{-12}$, and its monitored factorization and Lyapunov residuals were also below $2\times10^{-14}$. Exact floating-point values and execution-environment metadata are stored in the public result record because the final digits can vary slightly across BLAS/LAPACK implementations.
 
 \begin{figure}[htbp]
 \centering
